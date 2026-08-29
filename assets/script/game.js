@@ -158,3 +158,6 @@ const endGame = () => {
     localStorage.setItem("mostRecentScore", score);
     window.location.assign("/end.html");
 };
+
+
+
