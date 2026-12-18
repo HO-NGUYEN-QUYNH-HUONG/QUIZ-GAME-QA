@@ -2,14 +2,22 @@ const highScoresList = document.getElementById("highScoresList");
 const highScores = JSON.parse(localStorage.getItem("highScores")) || [];
 
 if (highScores.length === 0) {
-    highScoresList.innerHTML = "<p class='no-scores'>No high scores yet!</p>";
+    const emptyMsg = document.createElement("p");
+    emptyMsg.className = "no-scores";
+    emptyMsg.textContent = "No high scores yet!";
+    highScoresList.appendChild(emptyMsg);
 } else {
-    highScoresList.innerHTML = highScores
+    highScoresList.innerHTML = ""; // Xóa sạch danh sách cũ nếu có
+    highScores
         .slice(0, 5) // Chỉ lấy tối đa 5 người top đầu
-        .map((score, index) => {
-            let rankText = index < 3 ? `Top ${index + 1}` : index + 1;
-            let className = index === 0 ? "top1" : "high-score"; // Tô đỏ Top 1
-            return `<li class="${className}">${rankText} - ${score.name}: ${score.score}</li>`;
-        })
-        .join("");
+        .forEach((score, index) => {
+            const rankText = index < 3 ? `Top ${index + 1}` : index + 1;
+            const className = index === 0 ? "top1" : "high-score"; // Tô đỏ Top 1
+
+            const li = document.createElement("li");
+            li.className = className;
+            li.textContent = `${rankText} - ${score.name}: ${score.score}`;
+
+            highScoresList.appendChild(li);
+        });
 }
