@@ -14,10 +14,9 @@ let acceptingAnswers = false;
 let score = 0;
 let questionCounter = 0;
 let availableQuestions = [];
-let timeLeft = 30; //bắt đầu từ 30 giây
+let timeLeft = 30; // Tổng 30 giây cho cả 5 câu
 let timerInterval;
-
-let questions = []; // Mảng câu hỏi
+let questions = [];
 
 // Constants
 const CORRECT_BONUS = 10;
@@ -25,22 +24,78 @@ const MAX_QUESTIONS = 5;
 const TIME_PENALTY = 5; // Trừ 5 điểm nếu hết giờ
 const WRONG_PENALTY = 5; // Trừ 5 điểm khi trả lời sai
 
-// Lấy dữ liệu từ question.json
+// Hàm hiển thị modal lỗi sinh động (QGT-12)
+function showErrorModal(message) {
+    loader.classList.add("hidden");
+    game.classList.add("hidden");
+
+    const overlay = document.createElement("div");
+    overlay.className = "error-overlay";
+
+    const modal = document.createElement("div");
+    modal.className = "error-modal";
+
+    const icon = document.createElement("div");
+    icon.className = "error-icon";
+    icon.textContent = "⚠️";
+
+    const title = document.createElement("h2");
+    title.className = "error-title";
+    title.textContent = "Không tải được câu hỏi!";
+
+    const desc = document.createElement("p");
+    desc.className = "error-message";
+    desc.textContent = message;
+
+    const actions = document.createElement("div");
+    actions.className = "error-actions";
+
+    const retryBtn = document.createElement("button");
+    retryBtn.className = "error-btn retry";
+    retryBtn.textContent = "Thử lại";
+    retryBtn.addEventListener("click", () => window.location.reload());
+
+    const homeBtn = document.createElement("button");
+    homeBtn.className = "error-btn home";
+    homeBtn.textContent = "Về trang chủ";
+    homeBtn.addEventListener("click", () => window.location.assign("/index.html"));
+
+    actions.appendChild(retryBtn);
+    actions.appendChild(homeBtn);
+    modal.appendChild(icon);
+    modal.appendChild(title);
+    modal.appendChild(desc);
+    modal.appendChild(actions);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+}
+
+// Lấy dữ liệu từ questions.json (QGT-12)
 fetch("./questions.json")
-    .then((res) => res.json())
+    .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    })
     .then((loadedQuestions) => {
         questions = shuffleArray(loadedQuestions);
         availableQuestions = [...questions];
         startGame();
     })
-    .catch((err) => console.error("Lỗi tải câu hỏi:", err));
+    .catch((err) => {
+        console.error("Lỗi tải câu hỏi:", err);
+        showErrorModal(
+            "Đã có sự cố khi tải dữ liệu câu hỏi từ máy chủ. Bạn vui lòng kiểm tra lại kết nối hoặc thử tải lại trang nhé!"
+        );
+    });
 
 // Bắt đầu trò chơi
 const startGame = () => {
     questionCounter = 0;
     score = 0;
+    timeLeft = 30;
     game.classList.remove("hidden");
     loader.classList.add("hidden");
+    startTimer(); // QGT-8: Bật đồng hồ 1 lần duy nhất cho cả lượt chơi
     getNewQuestion();
 };
 
@@ -66,27 +121,24 @@ const getNewQuestion = () => {
 
     availableQuestions.splice(questionIndex, 1);
     acceptingAnswers = true;
-
-    resetTimer();
 };
 
-// Xử lý sự kiện click vào đáp án
+// Xử lý sự kiện click vào CẢ KHUNG đáp án gồm cả chữ A/B/C/D (QGT-14)
 choices.forEach((choice) => {
-    choice.addEventListener("click", (e) => {
+    const container = choice.parentElement; // .choice-container
+    container.addEventListener("click", () => {
         if (!acceptingAnswers) return;
 
         acceptingAnswers = false;
-        clearInterval(timerInterval); // Dừng đếm ngược
 
-        const selectedChoice = e.target;
-        const selectedAnswer = parseInt(selectedChoice.dataset["number"]);
+        const selectedAnswer = parseInt(choice.dataset["number"]);
         const isCorrect = selectedAnswer === currentQuestion.answer;
 
-        selectedChoice.parentElement.classList.add(isCorrect ? "correct" : "incorrect");
-        incrementScore(isCorrect ? CORRECT_BONUS : -WRONG_PENALTY); // Trừ điểm nếu sai
+        container.classList.add(isCorrect ? "correct" : "incorrect");
+        incrementScore(isCorrect ? CORRECT_BONUS : -WRONG_PENALTY);
 
         setTimeout(() => {
-            selectedChoice.parentElement.classList.remove("correct", "incorrect");
+            container.classList.remove("correct", "incorrect");
             getNewQuestion();
         }, 1000);
     });
@@ -107,28 +159,25 @@ function shuffleArray(array) {
     return array;
 }
 
-// Bắt đầu đếm ngược thời gian liên tục
-function resetTimer() {
-    clearInterval(timer);
-
-    timeLeft = currentQuestion.time || 30;
-    const timerText = document.getElementById("timer");
-
+// Đếm ngược thời gian liên tục 30s cho cả lượt chơi (QGT-7 & QGT-8)
+function startTimer() {
+    clearInterval(timerInterval);
     timerText.innerText = `⏳ ${timeLeft}s`;
     timerText.classList.remove("low-time", "time-up");
 
-    timer = setInterval(() => {
+    timerInterval = setInterval(() => {
         timeLeft--;
         timerText.innerText = `⏳ ${timeLeft}s`;
 
-        if (timeLeft <= 10) {
+        if (timeLeft <= 10 && timeLeft > 0) {
             timerText.classList.add("low-time"); // Màu cam + nhấp nháy
         }
 
         if (timeLeft <= 0) {
-            clearInterval(timer);
+            clearInterval(timerInterval);
             timerText.classList.add("time-up"); // Đổi sang màu đỏ
-            getNewQuestion(); // Hết giờ, tự chuyển câu tiếp theo
+            incrementScore(-TIME_PENALTY); // QGT-7: Trừ 5 điểm khi hết giờ
+            endGame(); // Hết 30s tổng -> kết thúc lượt chơi
         }
     }, 1000);
 }
@@ -148,16 +197,10 @@ const saveHighScore = (score) => {
     localStorage.setItem("highScores", JSON.stringify(highScores));
 };
 
-// Khi game kết thúc, gọi:
-saveHighScore(score);
-
 // Kết thúc game
 const endGame = () => {
     clearInterval(timerInterval);
-    saveHighScore();
+    saveHighScore(score);
     localStorage.setItem("mostRecentScore", score);
     window.location.assign("/end.html");
 };
-
-
-
