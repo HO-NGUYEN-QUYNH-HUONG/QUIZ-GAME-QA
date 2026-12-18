@@ -1,28 +1,48 @@
-#highScoresList{
+#highScoresList {
     list-style: none;
     padding-left: 0;
     margin-bottom: 4rem;
+    width: 100%;
+    max-width: 48rem;
 }
 
-.high-score{
+.high-score,
+.top1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-size: 2.8rem;
     margin-bottom: 0.5rem;
+    gap: 0.4rem;
+    transition: transform 150ms ease;
 }
 
-.high-score:hover{
+.high-score:hover,
+.top1:hover {
     transform: scale(1.025);
 }
 
-.no-scores{
+.top1 {
+    color: red;
+    font-weight: bold;
+}
+
+/* QGT-18: Cắt gọn tên quá dài bằng "..." và giữ điểm cùng dòng */
+.score-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.score-value {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.no-scores {
     text-align: center;
     font-size: 18px;
     color: #888;
     margin-bottom: 50px;
-}
-
-.top1{
-    color: red;
-    font-weight: bold;
-    font-size: 2.8rem;
-    margin-bottom: 0.5rem;
 }
