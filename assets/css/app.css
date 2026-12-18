@@ -228,3 +228,10 @@ input::placeholder{
     font-size: 1.4rem;
     color: #2c6fb3;
 }
+
+.score-label {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #56a5eb;
+    margin-bottom: 0.5rem;
+}
