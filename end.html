@@ -13,9 +13,10 @@
             <p class="score-label">Your Final Score</p>
             <h1 id="finalScore"></h1>
             <form>
-                <input type="text" name="username" id="username" placeholder="Username">
+                <input type="text" name="username" id="username" placeholder="Username" maxlength="21" required>
+                <p id="usernameError" class="input-error hidden">Tên tối đa 20 ký tự!</p>
                 <button type="submit" class="btn" id="saveScoreBtn" onclick="saveHighScore(event)" disabled>
-            Save
+                    Save
                 </button>
             </form>
 

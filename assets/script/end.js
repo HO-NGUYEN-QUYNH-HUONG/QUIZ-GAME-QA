@@ -1,7 +1,11 @@
 const username = document.getElementById('username');
 const saveScoreBtn = document.getElementById('saveScoreBtn');
 const finalScore = document.getElementById('finalScore');
+const usernameError = document.getElementById('usernameError');
 const rawScore = localStorage.getItem('mostRecentScore');
+
+const MAX_HIGH_SCORES = 5;
+const MAX_USERNAME_LENGTH = 20;
 
 // Kiểm tra điểm hợp lệ (QGT-10, QGT-13)
 const hasValidScore = rawScore !== null && rawScore.trim() !== '' && !Number.isNaN(Number(rawScore));
@@ -16,8 +20,6 @@ try {
     highScores = [];
 }
 
-const MAX_HIGH_SCORES = 5;
-
 // QGT-13: Hiển thị điểm hoặc giao diện gọn đẹp nếu chưa có lượt chơi
 const form = document.querySelector("form");
 const playAgainBtn = document.querySelector('a[href="/game.html"], a[href="game.html"], a.btn');
@@ -26,7 +28,7 @@ if (hasValidScore) {
     finalScore.innerText = mostRecentScore;
 } else {
     finalScore.innerText = "0";
-    finalScore.classList.add("score-empty"); // Kéo số 0 lại gần khung thông báo
+    finalScore.classList.add("score-empty");
 
     const notice = document.createElement("div");
     notice.className = "no-score-notice";
@@ -49,10 +51,20 @@ if (hasValidScore) {
     if (playAgainBtn) playAgainBtn.textContent = "Play Now";
 }
 
-// Hàm cập nhật trạng thái nút Save (QGT-10, QGT-11, QGT-15)
+// Hàm cập nhật trạng thái nút Save & báo lỗi đỏ khi vượt quá 20 ký tự
 const updateSaveButton = () => {
     const trimmedName = username.value.trim();
-    saveScoreBtn.disabled = !hasValidScore || trimmedName.length === 0;
+    const isTooLong = trimmedName.length > MAX_USERNAME_LENGTH;
+
+    if (isTooLong) {
+        username.classList.add("input-invalid");
+        if (usernameError) usernameError.classList.remove("hidden");
+    } else {
+        username.classList.remove("input-invalid");
+        if (usernameError) usernameError.classList.add("hidden");
+    }
+
+    saveScoreBtn.disabled = !hasValidScore || trimmedName.length === 0 || isTooLong;
 };
 
 // QGT-15: Dùng 'input' thay cho 'keyup' để bắt cả chuột phải -> Paste
@@ -63,7 +75,8 @@ const saveHighScore = (e) => {
     e.preventDefault();
 
     const trimmedName = username.value.trim();
-    if (!hasValidScore || !trimmedName) return; // Chặn cứng lần 2 (QGT-10, QGT-11)
+    // Chặn cứng lần 2 (QGT-10, QGT-11, maxlength)
+    if (!hasValidScore || !trimmedName || trimmedName.length > MAX_USERNAME_LENGTH) return;
 
     const score = {
         score: mostRecentScore,

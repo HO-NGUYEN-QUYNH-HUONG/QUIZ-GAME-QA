@@ -155,3 +155,18 @@ body.dark .error-btn.home {
     background-color: #1e293b;
     color: #7cc0ff;
 }
+
+body.dark .bubble { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.45), rgba(124, 192, 255, 0.2) 60%, rgba(86, 165, 235, 0.4)); border-color: rgba(124, 192, 255, 0.55); 
+}
+
+/* RESPONSIVE NÚT THEME TRÊN MOBILE (<= 600px) */
+@media (max-width: 600px) {
+    #themeBtn {
+        top: 1.4rem;
+        right: 1.4rem;
+        width: 4.2rem;
+        height: 4.2rem;
+        font-size: 1.8rem;
+    }
+}

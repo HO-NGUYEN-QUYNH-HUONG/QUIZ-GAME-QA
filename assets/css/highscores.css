@@ -22,8 +22,10 @@
     transform: scale(1.025);
 }
 
-.top1 {
-    color: red;
+.top1,
+.top1 .score-name,
+.top1 .score-value {
+    color: #e63946;
     font-weight: bold;
 }
 
@@ -45,4 +47,13 @@
     font-size: 18px;
     color: #888;
     margin-bottom: 50px;
+}
+
+/* RESPONSIVE CHO MOBILE (<= 600px) */
+@media (max-width: 600px) {
+    .high-score,
+    .top1 {
+        font-size: 2.1rem;
+        padding: 0 1rem;
+    }
 }

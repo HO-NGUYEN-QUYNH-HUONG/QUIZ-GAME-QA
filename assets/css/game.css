@@ -209,3 +209,50 @@
     from { transform: scale(0.9); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+/* RESPONSIVE CHO MOBILE (<= 600px) */
+@media (max-width: 600px) {
+    #hud {
+        gap: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hud-prefix {
+        font-size: 1.6rem;
+    }
+
+    .hud-main-text {
+        font-size: 3.2rem;
+    }
+
+    #progressBar {
+        width: 14rem;
+        height: 2.8rem;
+        margin-top: 0.8rem;
+    }
+
+    #question {
+        font-size: 2.1rem;
+        line-height: 1.35;
+        margin-bottom: 2rem;
+    }
+
+    .choice-container {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .choice-prefix {
+        padding: 1.2rem 1.8rem;
+    }
+
+    .choice-text {
+        padding: 1.2rem;
+    }
+
+    .timer {
+        font-size: 1.8rem;
+        top: 1.6rem;
+        left: 1.6rem;
+    }
+}
