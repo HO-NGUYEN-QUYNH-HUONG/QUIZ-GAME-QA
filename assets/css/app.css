@@ -1,57 +1,69 @@
-:root{
-    background-color: #ecf5ff;
+:root {
+    --primary: #56a5eb;
+    --primary-dark: #2c6fb3;
+    --primary-hover: #195b95;
+    --primary-shadow: rgba(86, 185, 235, 0.5);
+    --bg-light: #ecf5ff;
+    --text-dark: #333333;
+    --danger: #e63946;
+    --white: #ffffff;
+
+    background-color: var(--bg-light);
     font-size: 62.5%;
 }
 
-*{
+* {
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 0;
-    color: #333;
+    color: var(--text-dark);
 }
 
+/* TYPOGRAPHY */
 h1,
 h2,
 h3,
-h4{
+h4 {
     margin-bottom: 1rem;
 }
 
-h1{
+h1 {
     font-size: 5.4rem;
-    color: #56a5eb;
+    color: var(--primary);
     margin-bottom: 5rem;
 }
 
-h1 > span{
+h1 > span {
     font-size: 2.4rem;
     font-weight: 500;
 }
 
-h2{
+h2 {
     font-size: 4.2rem;
     margin-bottom: 4rem;
     font-weight: 700;
 }
 
-h3{
+h3 {
     font-size: 2.8rem;
     font-weight: 500;
 }
 
-.about-text{
-    font-size: 18px;
-    color: #56a5eb;
-    margin-bottom: 44px;
-    margin-top: -20px;
+.about-text {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin: -2rem 0 4.4rem;
     text-align: center;
+    line-height: 1.5;
 }
 
-/* UTILTIES */
-.container{
+/* LAYOUT & UTILITIES */
+.container {
+    position: relative;
+    z-index: 2; /* Nổi trên lớp bong bóng */
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -60,154 +72,116 @@ h3{
     padding: 2rem;
 }
 
-.container > *{
+.container > * {
     width: 100%;
 }
 
-.flex-column{
+.flex-column {
     display: flex;
     flex-direction: column;
 }
 
-.flex-center{
+.flex-center {
     justify-content: center;
     align-items: center;
 }
 
-.justify-center{
+.justify-center {
     justify-content: center;
 }
 
-.text-center{
+.text-center {
     text-align: center;
 }
 
-.hidden{
-    display: none;
+.hidden {
+    display: none !important;
 }
 
 /* BUTTONS */
-.btn{
+.btn {
     font-size: 1.8rem;
     padding: 1rem 0;
     width: 20rem;
     text-align: center;
-    border: 0.1rem solid #56a5eb;
+    border: 0.1rem solid var(--primary);
     margin-bottom: 1rem;
     text-decoration: none;
-    color: #56a5eb;
-    background-color: #fff;
+    color: var(--primary);
+    background-color: var(--white);
+    transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
-.btn:hover{
+.btn:hover {
     cursor: pointer;
-    box-shadow: 0 0.4rem 1.4rem 0 rgba(86, 185, 235, 0.5);
+    box-shadow: 0 0.4rem 1.4rem 0 var(--primary-shadow);
     transform: translateY(-0.1rem);
-    transition: transform 150ms;
 }
 
-.btn[disabled]:hover{
+.btn[disabled] {
+    opacity: 0.65;
+}
+
+.btn[disabled]:hover {
     cursor: not-allowed;
     box-shadow: none;
     transform: none;
 }
 
-/* FORMS */
-form{
+/* FORMS & VALIDATION */
+form {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-input{
+input {
     margin-bottom: 1rem;
     width: 20rem;
     padding: 1.5rem;
     font-size: 1.8rem;
-    border: none;
-    box-shadow: 0 0.1rem 1.4rem 0 rgba(86, 185, 235, 0.5);
+    border: 0.15rem solid transparent;
+    box-shadow: 0 0.1rem 1.4rem 0 var(--primary-shadow);
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-input::placeholder{
-    color: #aaa;
+input::placeholder {
+    color: #aaaaaa;
 }
 
-/* MODAL */
-.modal{
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.5);
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    opacity:0;
-    visibility:hidden;
-
-    transition:.35s ease;
+input.input-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0.1rem 1rem rgba(230, 57, 70, 0.35);
 }
 
-.modal.show{
-    opacity:1;
-    visibility:visible;
-}
-
-.modal-content{
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    width: 80%;
-    max-width: 400px;
+.input-error {
+    color: var(--danger);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: -0.4rem 0 1rem;
     text-align: center;
-    margin: 15% auto;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-.modal-content h2{
-    font-size: 4.2rem;
-    margin-bottom: 3rem;
-    font-weight: 700;
-    color: #56a5eb;
+/* END SCREEN EXTRAS */
+.score-label {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
 }
 
-.modal-content ul{
-    list-style: none;
-    padding: 0;
-}
-
-.modal-content ul li,
-.modal-content ul li b{
-    color: #56a5eb;
-    font-size: 18px;
-    margin-top: 10px;
-}
-
-.close-btn{
-    float: right;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-    color: #56a5eb;
-}
-
-.close-btn:hover{
-    color: #195b95;
-}
-
-/* Kéo số 0 sát lại khung thông báo (QGT-13) */
 #finalScore.score-empty {
     margin-bottom: 1.5rem;
 }
 
-/* Khung thông báo chưa có lượt chơi (QGT-13) */
 .no-score-notice {
     margin: 0 auto 2.5rem;
     padding: 1.6rem 2rem;
     max-width: 36rem;
     background-color: rgba(86, 165, 235, 0.1);
-    border: 0.15rem dashed #56a5eb;
+    border: 0.15rem dashed var(--primary);
     border-radius: 1rem;
     text-align: center;
 }
@@ -218,20 +192,193 @@ input::placeholder{
     margin-bottom: 0.6rem;
     font-size: 1.4rem;
     font-weight: 600;
-    color: #ffffff;
-    background-color: #56a5eb;
+    color: var(--white);
+    background-color: var(--primary);
     border-radius: 2rem;
 }
 
 .no-score-notice p {
     margin: 0;
     font-size: 1.4rem;
-    color: #2c6fb3;
+    color: var(--primary-dark);
 }
 
-.score-label {
-    font-size: 2rem;
-    font-weight: 600;
-    color: #56a5eb;
-    margin-bottom: 0.5rem;
+/* MODAL (z-index cao nhất để không bị bong bóng hay container che) */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--white);
+    padding: 2.4rem;
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 42rem;
+    text-align: center;
+    box-shadow: 0 0.4rem 1.6rem rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    font-size: 3.6rem;
+    margin-bottom: 2.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.modal-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-content ul li,
+.modal-content ul li b {
+    color: var(--primary);
+    font-size: 1.7rem;
+    margin-top: 1rem;
+    line-height: 1.4;
+}
+
+.close-btn {
+    float: right;
+    font-size: 2.6rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+.close-btn:hover {
+    color: var(--primary-hover);
+}
+
+/* INTERACTIVE BUBBLES (INDEX) */
+#bubble-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -8rem;
+    border-radius: 50%;
+    pointer-events: auto;
+    cursor: pointer;
+    background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.9),
+        rgba(86, 165, 235, 0.35) 60%,
+        rgba(86, 165, 235, 0.55)
+    );
+    border: 0.15rem solid rgba(86, 165, 235, 0.5);
+    box-shadow: inset -0.4rem -0.4rem 1rem rgba(86, 165, 235, 0.25);
+    animation: floatUp linear forwards;
+    transition: transform 120ms ease;
+}
+
+.bubble:hover {
+    transform: scale(1.12);
+}
+
+.bubble.popping {
+    animation: bubblePop 260ms ease-out forwards !important;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.85;
+    }
+    50% {
+        transform: translateY(-55vh) translateX(1.8rem);
+    }
+    100% {
+        transform: translateY(-115vh) translateX(-1.8rem);
+        opacity: 0.2;
+    }
+}
+
+@keyframes bubblePop {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    60% {
+        transform: scale(1.65);
+        opacity: 0.5;
+        border-style: dashed;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE MOBILE (<= 600px) */
+@media (max-width: 600px) {
+    .container {
+        padding: 6rem 1.6rem 3rem;
+    }
+
+    h1 {
+        font-size: 3.8rem;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 2.4rem;
+        margin-bottom: 2.4rem;
+    }
+
+    h3 {
+        font-size: 2rem;
+    }
+
+    .about-text {
+        font-size: 1.5rem;
+        margin-bottom: 3rem;
+        padding: 0 1rem;
+    }
+
+    .btn,
+    input {
+        width: 100%;
+        max-width: 28rem;
+    }
+
+    .modal-content {
+        padding: 1.8rem;
+    }
+
+    .modal-content h2 {
+        font-size: 2.8rem;
+        margin-bottom: 1.8rem;
+    }
+
+    .modal-content ul li,
+    .modal-content ul li b {
+        font-size: 1.5rem;
+    }
 }
